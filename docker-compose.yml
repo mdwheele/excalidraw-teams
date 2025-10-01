@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mariadb:latest
+    ports:
+      - 3306:3306
+    restart: on-failure
+    volumes:
+      - mariadb:/var/lib/mysql
+    environment:
+      MYSQL_DATABASE: excalidraw
+      MYSQL_ROOT_PASSWORD: excalidraw
+  
+volumes:
+  mariadb:
